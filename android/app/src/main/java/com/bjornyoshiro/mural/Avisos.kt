@@ -58,7 +58,7 @@ object Avisos {
         )
         val n = NotificationCompat.Builder(ctx, CANAL)
             .setSmallIcon(R.drawable.ic_notif)
-            .setColor(0xFF46C98F.toInt())
+            .setColor(0xFFA400FF.toInt())
             .setContentTitle(titulo)
             .setContentText(texto.lineSequence().first())
             .setStyle(NotificationCompat.BigTextStyle().bigText(texto))

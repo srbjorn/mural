@@ -1,12 +1,12 @@
 import { firebaseConfig } from "./firebase-config.js";
 
 /* ============ Constantes ============ */
-// O mural é de uma pessoa só: tudo é dele, com o verde e o rosto da figurinha dele.
-const DONO = "yoshiro";
-const NOME = { yoshiro: "Yoshiro" };
-const CLS = { yoshiro: "yo" };
-const ROSTO = { yoshiro: "img/rosto-yoshiro.webp" };
-const marca = (q, extra = "") => `<img class="mk yo ${extra}" src="${ROSTO.yoshiro}" alt="" aria-hidden="true">`;
+// O mural é de uma pessoa só: tudo é do Bjørn, com o roxo e o rosto da figurinha dele.
+const DONO = "bjorn";
+const NOME = { bjorn: "Bjørn" };
+const CLS = { bjorn: "bj" };
+const ROSTO = { bjorn: "img/rosto-bjorn.webp" };
+const marca = (q, extra = "") => `<img class="mk bj ${extra}" src="${ROSTO.bjorn}" alt="" aria-hidden="true">`;
 const TIPO = { nota: "Anotação", checklist: "Checklist", evento: "Evento", meta: "Meta", aniversario: "Aniversário" };
 const MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
 const TIPO_PLURAL = { tudo: "Tudo", nota: "Anotações", checklist: "Checklists", evento: "Eventos", meta: "Metas" };
@@ -293,25 +293,25 @@ function backendDemo() {
   // Dados de exemplo só para ver o visual sem Firebase (abre com ?demo).
   const h = hoje(), agora = Date.now();
   let itens = [
-    { id: "d1", tipo: "evento", titulo: "Consulta no dentista", texto: "Levar a carteirinha do plano.", prioridade: 3, data: h, hora: "15:30", autor: "yoshiro", criadoEm: agora - 3600e3 },
-    { id: "d2", tipo: "checklist", titulo: "Mercado da semana", texto: "", prioridade: 2, data: somaDias(h, 1), hora: "", autor: "yoshiro", criadoEm: agora - 86400e3,
+    { id: "d1", tipo: "evento", titulo: "Consulta no dentista", texto: "Levar a carteirinha do plano.", prioridade: 3, data: h, hora: "15:30", autor: "bjorn", criadoEm: agora - 3600e3 },
+    { id: "d2", tipo: "checklist", titulo: "Mercado da semana", texto: "", prioridade: 2, data: somaDias(h, 1), hora: "", autor: "bjorn", criadoEm: agora - 86400e3,
       checklist: [{ t: "Arroz", ok: true }, { t: "Café", ok: false }, { t: "Ração dos gatos", ok: false }, { t: "Detergente", ok: true }] },
-    { id: "d3", tipo: "nota", titulo: "Senha nova do wi-fi está no caderno azul", texto: "Mudei ontem à noite.", prioridade: 1, data: null, hora: "", autor: "yoshiro", criadoEm: agora - 2 * 86400e3 },
-    { id: "d4", tipo: "meta", titulo: "Juntar para a viagem", texto: "", prioridade: 2, data: somaDias(h, 60), hora: "", autor: "yoshiro", criadoEm: agora - 5 * 86400e3,
+    { id: "d3", tipo: "nota", titulo: "Senha nova do wi-fi está no caderno azul", texto: "Mudei ontem à noite.", prioridade: 1, data: null, hora: "", autor: "bjorn", criadoEm: agora - 2 * 86400e3 },
+    { id: "d4", tipo: "meta", titulo: "Juntar para a viagem", texto: "", prioridade: 2, data: somaDias(h, 60), hora: "", autor: "bjorn", criadoEm: agora - 5 * 86400e3,
       checklist: [{ t: "Reserva do hotel", ok: true }, { t: "Passagens", ok: false }, { t: "Passeios", ok: false }] },
-    { id: "d5", tipo: "evento", titulo: "Show no sábado", texto: "", prioridade: 3, data: somaDias(h, 6), hora: "20:00", autor: "yoshiro", criadoEm: agora - 7 * 86400e3 },
-    { id: "d12", tipo: "nota", titulo: "Tirar o lixo", texto: "", prioridade: 2, data: somaDias(h, 1), hora: "20:00", lembrete: 30, autor: "yoshiro", criadoEm: agora - 40 * 86400e3,
-      repetir: { tipo: "semanal", dias: [2, 5], ate: null }, historico: [{ data: somaDias(h, -2), feitoEm: agora - 2 * 86400e3, por: "yoshiro" }] },
-    { id: "d13", tipo: "nota", titulo: "Conta de internet", texto: "Débito automático não pega, pagar pelo app do banco.", prioridade: 3, data: somaDias(h, 2), hora: "", autor: "yoshiro", criadoEm: agora - 90 * 86400e3,
-      repetir: { tipo: "mensal", dia: Number(somaDias(h, 2).slice(8)), ate: null }, historico: [{ data: somaDias(h, -29), feitoEm: agora - 30 * 86400e3, por: "yoshiro" }] },
-    { id: "d11", tipo: "evento", titulo: "Ultimate Drift", texto: "Levar protetor e garrafa d'água.", prioridade: 2, data: somaDias(h, -1), dataFim: somaDias(h, 1), hora: "", autor: "yoshiro", criadoEm: agora - 3 * 86400e3 },
-    { id: "d6", tipo: "nota", titulo: "Pagar a conta de luz", texto: "Vence amanhã, boleto no email.", prioridade: 3, data: somaDias(h, -1), hora: "", autor: "yoshiro", criadoEm: agora - 600e3 },
-    { id: "d7", tipo: "meta", titulo: "Treinar 3x por semana", texto: "", prioridade: 1, data: null, hora: "", autor: "yoshiro", criadoEm: agora - 9 * 86400e3, progresso: 40, checklist: [] },
-    { id: "d8", tipo: "aniversario", titulo: "Lucas", texto: "Gosta de jogo de tabuleiro.", prioridade: 0, data: null, hora: "", niver: h.slice(5), ano: 1996, autor: "yoshiro", criadoEm: agora - 20 * 86400e3 },
-    { id: "d9", tipo: "aniversario", titulo: "Mari", texto: "", prioridade: 0, data: null, hora: "", niver: somaDias(h, 4).slice(5), ano: null, autor: "yoshiro", criadoEm: agora - 30 * 86400e3 },
-    { id: "d10", tipo: "aniversario", titulo: "Tia Rose", texto: "Ligar de manhã.", prioridade: 0, data: null, hora: "", niver: somaDias(h, 45).slice(5), ano: 1970, autor: "yoshiro", criadoEm: agora - 40 * 86400e3 },
+    { id: "d5", tipo: "evento", titulo: "Show no sábado", texto: "", prioridade: 3, data: somaDias(h, 6), hora: "20:00", autor: "bjorn", criadoEm: agora - 7 * 86400e3 },
+    { id: "d12", tipo: "nota", titulo: "Tirar o lixo", texto: "", prioridade: 2, data: somaDias(h, 1), hora: "20:00", lembrete: 30, autor: "bjorn", criadoEm: agora - 40 * 86400e3,
+      repetir: { tipo: "semanal", dias: [2, 5], ate: null }, historico: [{ data: somaDias(h, -2), feitoEm: agora - 2 * 86400e3, por: "bjorn" }] },
+    { id: "d13", tipo: "nota", titulo: "Conta de internet", texto: "Débito automático não pega, pagar pelo app do banco.", prioridade: 3, data: somaDias(h, 2), hora: "", autor: "bjorn", criadoEm: agora - 90 * 86400e3,
+      repetir: { tipo: "mensal", dia: Number(somaDias(h, 2).slice(8)), ate: null }, historico: [{ data: somaDias(h, -29), feitoEm: agora - 30 * 86400e3, por: "bjorn" }] },
+    { id: "d11", tipo: "evento", titulo: "Ultimate Drift", texto: "Levar protetor e garrafa d'água.", prioridade: 2, data: somaDias(h, -1), dataFim: somaDias(h, 1), hora: "", autor: "bjorn", criadoEm: agora - 3 * 86400e3 },
+    { id: "d6", tipo: "nota", titulo: "Pagar a conta de luz", texto: "Vence amanhã, boleto no email.", prioridade: 3, data: somaDias(h, -1), hora: "", autor: "bjorn", criadoEm: agora - 600e3 },
+    { id: "d7", tipo: "meta", titulo: "Treinar 3x por semana", texto: "", prioridade: 1, data: null, hora: "", autor: "bjorn", criadoEm: agora - 9 * 86400e3, progresso: 40, checklist: [] },
+    { id: "d8", tipo: "aniversario", titulo: "Lucas", texto: "Gosta de jogo de tabuleiro.", prioridade: 0, data: null, hora: "", niver: h.slice(5), ano: 1996, autor: "bjorn", criadoEm: agora - 20 * 86400e3 },
+    { id: "d9", tipo: "aniversario", titulo: "Mari", texto: "", prioridade: 0, data: null, hora: "", niver: somaDias(h, 4).slice(5), ano: null, autor: "bjorn", criadoEm: agora - 30 * 86400e3 },
+    { id: "d10", tipo: "aniversario", titulo: "Tia Rose", texto: "Ligar de manhã.", prioridade: 0, data: null, hora: "", niver: somaDias(h, 45).slice(5), ano: 1970, autor: "bjorn", criadoEm: agora - 40 * 86400e3 },
   ];
-  let pessoas = { demo: { quem: "yoshiro", vistoEm: agora - 2 * 3600e3 } };
+  let pessoas = { demo: { quem: "bjorn", vistoEm: agora - 2 * 3600e3 } };
   const fi = new Set(), fp = new Set();
   const emitir = () => { fi.forEach((f) => f(itens.map((i) => ({ ...i })))); fp.forEach((f) => f({ ...pessoas })); };
   return {
@@ -426,7 +426,7 @@ function telaEntrada() {
   const criar = S.modo === "criar";
   return `
   <div class="gate">
-    <div class="gate-oc yo" aria-hidden="true">${marca(DONO, "huge")}<span>Mural</span></div>
+    <div class="gate-oc bj" aria-hidden="true">${marca(DONO, "huge")}<span>Mural</span></div>
     <form class="gate-card sticker" id="f-entrar" novalidate>
       <h1>Mural</h1>
       <p>${criar ? "Crie a sua conta." : "Entre com a sua conta para ver suas anotações."}</p>
@@ -446,7 +446,7 @@ function topo() {
   const dataLonga = d.toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long" });
   return `
   <header class="top">
-    <div class="top-oc yo">${marca(DONO, "big")}<div class="who"><b>Mural</b><span>${pendentes().length} pendentes</span></div></div>
+    <div class="top-oc bj">${marca(DONO, "big")}<div class="who"><b>Mural</b><span>${pendentes().length} pendentes</span></div></div>
     <div class="top-mid">
       <div class="top-row">
         <div class="date-big"><small>${saudacao()}, ${NOME[DONO]}</small>${esc(dataLonga)}</div>

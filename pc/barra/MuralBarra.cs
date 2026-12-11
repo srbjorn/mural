@@ -446,12 +446,12 @@ namespace Mural
         {
             var h = DateTime.Today;
             return new List<Compromisso> {
-                new Compromisso { Dia = h, Alvo = h.AddHours(23).AddMinutes(30), Autor = "yoshiro", Titulo = "Consulta no dentista", Quando = "Hoje · 23:30", Hora = "23:30" },
-                new Compromisso { Dia = h, Autor = "yoshiro", Niver = true, Titulo = "Aniversário de Lucas (faz 30)", Quando = "Hoje!", Hora = "" },
-                new Compromisso { Dia = h.AddDays(4), Alvo = h.AddDays(4), Autor = "yoshiro", Niver = true, Titulo = "Aniversário de Mari", Quando = "Em 4 dias", Hora = "" },
+                new Compromisso { Dia = h, Alvo = h.AddHours(23).AddMinutes(30), Autor = "bjorn", Titulo = "Consulta no dentista", Quando = "Hoje · 23:30", Hora = "23:30" },
+                new Compromisso { Dia = h, Autor = "bjorn", Niver = true, Titulo = "Aniversário de Lucas (faz 30)", Quando = "Hoje!", Hora = "" },
+                new Compromisso { Dia = h.AddDays(4), Alvo = h.AddDays(4), Autor = "bjorn", Niver = true, Titulo = "Aniversário de Mari", Quando = "Em 4 dias", Hora = "" },
                 new Compromisso { Dia = h.AddDays(3), Alvo = h.AddDays(3).AddHours(17), Autor = "", Estacao = Estacao.Proxima(), Titulo = "Começa o verão (exemplo)", Quando = "Em 3 dias", Hora = "" },
-                new Compromisso { Dia = h.AddDays(1), Alvo = h.AddDays(1), Autor = "yoshiro", Titulo = "Mercado da semana", Quando = "Amanhã", Hora = "" },
-                new Compromisso { Dia = h.AddDays(-1), Autor = "yoshiro", Atrasado = true, Titulo = "Pagar a conta de luz", Quando = "Atrasado", Hora = "" },
+                new Compromisso { Dia = h.AddDays(1), Alvo = h.AddDays(1), Autor = "bjorn", Titulo = "Mercado da semana", Quando = "Amanhã", Hora = "" },
+                new Compromisso { Dia = h.AddDays(-1), Autor = "bjorn", Atrasado = true, Titulo = "Pagar a conta de luz", Quando = "Atrasado", Hora = "" },
             };
         }
     }
@@ -696,8 +696,8 @@ namespace Mural
             entrar.Text = "Entrar";
             entrar.SetBounds(236, 244, 120, 36);
             entrar.FlatStyle = FlatStyle.Flat;
-            entrar.BackColor = Color.FromArgb(70, 201, 143);
-            entrar.ForeColor = Color.FromArgb(13, 42, 28);
+            entrar.BackColor = Color.FromArgb(164, 0, 255);
+            entrar.ForeColor = Color.White;
             entrar.FlatAppearance.BorderSize = 0;
             entrar.Click += Entrar;
             AcceptButton = entrar;
@@ -727,7 +727,7 @@ namespace Mural
 
     class Barra : Form
     {
-        static readonly Color Verde = Color.FromArgb(70, 201, 143), VerdeClaro = Color.FromArgb(99, 227, 169);
+        static readonly Color Roxo = Color.FromArgb(164, 0, 255), RoxoClaro = Color.FromArgb(201, 139, 255);
         static readonly Color Vermelho = Color.FromArgb(255, 107, 111), Festa = Color.FromArgb(255, 122, 168);
 
         Sessao sessao;
@@ -736,7 +736,7 @@ namespace Mural
         string aviso = "Carregando o mural…";
         int atual;
         float anim = 1f; // 0 → 1 ao trocar de item
-        readonly Image rostoY;
+        readonly Image rostoB;
         readonly System.Windows.Forms.Timer tGirar = new System.Windows.Forms.Timer { Interval = 6000 };
         readonly System.Windows.Forms.Timer tAnim = new System.Windows.Forms.Timer { Interval = 15 };
         readonly System.Windows.Forms.Timer tEncaixe = new System.Windows.Forms.Timer { Interval = 1500 };
@@ -772,7 +772,7 @@ namespace Mural
             Text = "Mural";
             try { claro = Convert.ToInt32(Registry.GetValue(@"HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize", "SystemUsesLightTheme", 0)) == 1; } catch { }
             BackColor = claro ? Color.FromArgb(243, 243, 243) : Color.FromArgb(38, 41, 40);
-            rostoY = Recurso("rosto_yoshiro.png");
+            rostoB = Recurso("rosto_bjorn.png");
 
             var menu = new ContextMenuStrip();
             menu.Items.Add("Abrir o mural", null, (a, b) => AbrirMural());
@@ -1136,7 +1136,7 @@ namespace Mural
                     aviso = null;
                     // Demonstração: um lembrete que toca 15 s depois de abrir.
                     var inicio = DateTime.Now.AddSeconds(15).AddHours(1);
-                    lembretes = new List<Lembrete> { new Lembrete { Chave = "demo|" + inicio.Ticks, Titulo = "Consulta no dentista (exemplo)", Autor = "yoshiro",
+                    lembretes = new List<Lembrete> { new Lembrete { Chave = "demo|" + inicio.Ticks, Titulo = "Consulta no dentista (exemplo)", Autor = "bjorn",
                         Hora = inicio.ToString("HH:mm"), Inicio = inicio, Toca = inicio.AddHours(-1), Minutos = 60 } };
                 }
                 else
@@ -1314,13 +1314,13 @@ namespace Mural
 
             // Lembrete que acabou de tocar: o fundo pisca na cor de quem anotou durante 1 minuto.
             if (c != null && c.Destaque && piscaLigado)
-                using (var fundo = new SolidBrush(Color.FromArgb(110, Verde)))
+                using (var fundo = new SolidBrush(Color.FromArgb(110, Roxo)))
                     g.FillRectangle(fundo, ClientRectangle);
 
             // Rosto de quem anotou, com anel na cor da pessoa
             var azul = Color.FromArgb(77, 163, 255);
-            var corPessoa = c == null ? apagado : c.Atualizacao ? azul : c.Estacao != null ? c.Estacao.Cor : Verde;
-            var rosto = c == null || c.Atualizacao || c.Estacao != null ? null : rostoY;
+            var corPessoa = c == null ? apagado : c.Atualizacao ? azul : c.Estacao != null ? c.Estacao.Cor : Roxo;
+            var rosto = c == null || c.Atualizacao || c.Estacao != null ? null : rostoB;
             var rf = new Rectangle(pad, pad, face, face);
             if (rosto != null)
             {
@@ -1365,8 +1365,8 @@ namespace Mural
             var resta = c == null ? "" : c.Falta();
             if (resta != "") linha1 = c.Niver && c.Quando != "Hoje!" ? resta : linha1 + " · " + resta;
             var linha2 = c == null ? aviso ?? "" : c.Titulo;
-            var cor1 = c == null ? apagado : c.Atualizacao ? azul : c.Destaque ? Color.FromArgb(255, 210, 90) : c.Estacao != null ? c.Estacao.Cor : c.Niver ? Festa : c.Atrasado ? Vermelho : VerdeClaro;
-            if (claro && c != null && !c.Niver && !c.Atrasado) cor1 = Color.FromArgb(23, 115, 75);
+            var cor1 = c == null ? apagado : c.Atualizacao ? azul : c.Destaque ? Color.FromArgb(255, 210, 90) : c.Estacao != null ? c.Estacao.Cor : c.Niver ? Festa : c.Atrasado ? Vermelho : RoxoClaro;
+            if (claro && c != null && !c.Niver && !c.Atrasado) cor1 = Color.FromArgb(116, 16, 196);
             var area = new RectangleF(xTexto, 0, Math.Max(10, direita - xTexto), Height);
             using (var f1 = new Font("Segoe UI Semibold", 7.5f))
             using (var f2 = new Font("Segoe UI", 9f))

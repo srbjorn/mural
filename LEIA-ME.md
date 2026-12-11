@@ -49,9 +49,3 @@ Para desinstalar, rode `powershell -ExecutionPolicy Bypass -File instalar.ps1 -R
 node tools/servir.mjs
 ```
 Depois abra <http://localhost:5173/?demo>.
-
-## Depois: bot do Telegram
-
-O bot vai ler e escrever na mesma coleção `itens` do Firestore (com `firebase-admin`), usando os mesmos campos:
-`tipo` (nota | checklist | evento | meta), `titulo`, `texto`, `prioridade` (1 a 3), `data` (AAAA-MM-DD), `hora`,
-`checklist` [{t, ok}], `progresso`, `feito`, `autor` (bjorn | yoshiro), `criadoEm`.

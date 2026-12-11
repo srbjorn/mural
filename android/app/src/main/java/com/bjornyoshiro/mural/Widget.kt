@@ -53,7 +53,7 @@ private val FUNDO = Color(0xFF1E2120)
 private val LINHA = Color(0xFF2A2E2C)
 private val TEXTO = Color(0xFFF1F3F2)
 private val TEXTO2 = Color(0xFFA9B2AD)
-private val VERDE = Color(0xFF46C98F)
+private val ROXO = Color(0xFFA400FF)
 private val P3 = Color(0xFFFF6B6F)
 private val P2 = Color(0xFFF2B33D)
 private val P1 = Color(0xFF6F7974)
@@ -105,7 +105,7 @@ private fun abrirApp(ctx: Context, extra: String?): Action {
 private fun estilo(cor: Color, tam: Int, negrito: Boolean = false) =
     TextStyle(color = ColorProvider(cor), fontSize = tam.sp, fontWeight = if (negrito) FontWeight.Bold else FontWeight.Normal)
 
-/** Rosto da figurinha dele (PNG já redondo), com anel verde. */
+/** Rosto da figurinha do Bjørn (PNG já redondo), com anel roxo. */
 @Composable
 private fun Rosto(imagem: Int, nome: String, cor: Color, tam: Int = 34) {
     Box(
@@ -125,7 +125,7 @@ private fun Conteudo(r: Resumo?) {
 
     Column(GlanceModifier.fillMaxSize().background(FUNDO).cornerRadius(22.dp).padding(12.dp)) {
         Row(GlanceModifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            Rosto(R.drawable.rosto_yoshiro, "Yoshiro", VERDE)
+            Rosto(R.drawable.rosto_bjorn, "Bjørn", ROXO)
             Column(GlanceModifier.defaultWeight().padding(horizontal = 10.dp).clickable(abrir)) {
                 Text(hoje, style = estilo(TEXTO, 16, true), maxLines = 1)
                 val sub = when {
@@ -167,7 +167,7 @@ private fun Aviso(texto: String, abrir: Action) {
 private fun Linha(it: Item, abrir: Action) {
     val dias = it.diasParaNiver()
     val corPrio = if (dias != null) FESTA else when (it.prioridade) { 3 -> P3; 2 -> P2; else -> P1 }
-    val corAutor = VERDE
+    val corAutor = ROXO
     val tipo = when (it.tipo) { "checklist" -> "Checklist"; "evento" -> "Evento"; "meta" -> "Meta"; "aniversario" -> "Aniversário"; else -> "Anotação" }
     val detalhe = buildString {
         append(tipo)
